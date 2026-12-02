@@ -574,3 +574,47 @@ function renderCompare() {
     }).join('') + '</tr>';
   }).join('');
   wrap.innerHTML = '<div class="card compare" style="margin-top:16px"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+    '<p class="small muted" style="margin-top:8px">Green marks the better number on each row. The cheapest rent is not always the cheapest flat — check the true monthly cost row.</p>';
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(id) {
+  var l = null;
+  for (var i = 0; i < state.listings.length; i++) if (state.listings[i].id === id) l = state.listings[i];
+  if (!l) return;
+  var s = scoreListing(l, state.income);
+  var starred = state.shortlist.indexOf(l.id) !== -1;
+  var brok = l.broker ? l.rent / 11 : 0;
+  $('drawer').innerHTML =
+    '<button class="iconbtn close" data-close aria-label="Close details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
+    '<div class="tiny" style="letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:700">' + esc(l.area) + ' · ' + l.bhk + ' BHK</div>' +
+    '<h3>' + esc(l.title) + '</h3>' +
+    '<p class="small muted">' + l.sqft + ' sq ft · ' + esc(l.metro) + ' · ' + esc(l.furn) + ' · ' + (l.broker ? 'via broker' : 'owner direct') + '</p>' +
+    '<div class="kv">' +
+      '<div class="statbox"><div class="l">Rent</div><div class="v inr">' + inr(l.rent) + '</div><div class="n">per month</div></div>' +
+      '<div class="statbox"><div class="l">Score for your pay</div><div class="v">' + s + ' / 100</div><div class="n">' + esc(scoreLabel(s)) + '</div></div>' +
+      '<div class="statbox"><div class="l">True monthly cost</div><div class="v inr">' + inr(trueMonthly(l)) + '</div><div class="n">rent + bills + brokerage share</div></div>' +
+      '<div class="statbox"><div class="l">Cash day one</div><div class="v inr">' + inr(upfront(l)) + '</div><div class="n">deposit + rent + brokerage + shifting</div></div>' +
+    '</div>' +
+    '<h3 style="font-size:18px;margin-bottom:6px">Where the money goes each month</h3>' +
+    '<div class="costline"><span>Rent</span><span class="inr">' + inr(l.rent) + '</span></div>' +
+    '<div class="costline"><span>Maintenance</span><span class="inr">' + inr(l.maint) + '</span></div>' +
+    '<div class="costline"><span>Water (estimate)</span><span class="inr">₹500</span></div>' +
+    '<div class="costline"><span>Power (estimate, ' + l.bhk + ' BHK)</span><span class="inr">' + inr(powerEst(l.bhk)) + '</span></div>' +
+    '<div class="costline"><span>Brokerage spread over 11 months</span><span class="inr">' + (l.broker ? inr(brok) : '₹0 — owner direct') + '</span></div>' +
+    '<div class="costline total"><span>True monthly cost</span><span class="inr">' + inr(trueMonthly(l)) + '</span></div>' +
+    '<div class="costline" style="margin-top:6px"><span>Deposit (' + l.dep + ' months, refundable)</span><span class="inr">' + inr(l.dep * l.rent) + '</span></div>' +
+    '<p class="small" style="margin-top:12px;color:var(--ink2)">' + (l.rent <= maxRent(state.income)
+      ? 'This rent fits your 30% ceiling of ' + inr(maxRent(state.income)) + ' on a ' + inr(state.income) + ' salary.'
+      : 'This rent is above your 30% ceiling of ' + inr(maxRent(state.income)) + ' on a ' + inr(state.income) + ' salary — it would take ' + Math.round(l.rent / state.income * 100) + '% of your pay.') + '</p>' +
+    '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">' +
+      '<button class="btn ' + (starred ? 'btn-g' : 'btn-p') + '" data-star="' + l.id + '">' + (starred ? 'Starred — tap to remove' : 'Star to shortlist') + '</button>' +
+      '<button class="btn btn-g" data-close>Close</button>' +
+    '</div>';
+  $('drawerWrap').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() { $('drawerWrap').classList.remove('open'); document.body.style.overflow = ''; }
+
+/* ---------- cost estimator ---------- */
+function renderEstimator() {
