@@ -194,3 +194,64 @@ footer b{color:var(--ink2)}
 #coach{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:150;width:min(480px,calc(100vw - 32px));background:var(--ink);color:var(--paper);border-radius:18px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none}
 #coach.show{display:block;animation:rise .4s ease both}
 #coach h3{font-size:18px;color:#f0c979}
+#coach p{font-size:14px;color:#e8dcc8;margin-top:6px}
+#coach .row{display:flex;gap:8px;margin-top:14px}
+#coach .btn-p{background:var(--gold);color:#2b2118}
+#coach .btn-g{background:transparent;border-color:rgba(247,241,229,.4);color:var(--paper)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:160;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:640px){.hero .ph{height:340px}.aff-out{grid-template-columns:1fr 1fr}.statbox .v{font-size:22px}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <div class="glow"></div>
+  <svg class="key" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="12" stroke="#e8a33d" stroke-width="4"/><path d="M29 29 L52 52 M44 44 l6 -6 M50 50 l6 -6" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/></svg>
+  <h1>Rent<em>Kit</em></h1>
+  <p>Find a flat in Bengaluru — without getting burned.</p>
+  <div class="bar"><i id="introBar"></i></div>
+  <div class="skip">Tap anywhere to skip</div>
+</div>
+
+<header>
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="RentKit home">
+      <span class="mark"><svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="12" stroke="#f7f1e5" stroke-width="5"/><path d="M29 29 L52 52 M44 44 l6 -6 M50 50 l6 -6" stroke="#f7f1e5" stroke-width="5" stroke-linecap="round"/></svg></span>
+      <span><b>RentKit</b><span>Bengaluru flat hunt</span></span>
+    </a>
+    <nav class="chips" aria-label="Sections">
+      <a class="chip on" href="#hunt" data-nav>The hunt</a>
+      <a class="chip" href="#afford" data-nav>Can I afford it?</a>
+      <a class="chip" href="#areas" data-nav>Areas</a>
+      <a class="chip" href="#visit" data-nav>Visit checklist</a>
+      <a class="chip" href="#guides" data-nav>Red flags</a>
+    </nav>
+    <button class="iconbtn" id="eraseTop" title="Erase my data" aria-label="Erase my data"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <div class="hero">
+    <div class="ph"><img src="rentkit-hero.webp" alt="Apartment building in Bengaluru at golden hour" onerror="this.style.display='none'"></div>
+    <div class="cap">
+      <div class="kicker">Bengaluru · December 2026</div>
+      <h1>The flat is not the rent.<br>It is rent + deposit + everything else.</h1>
+      <p>Twelve real-style listings, honest area rents, a true-cost calculator and a visit checklist — so the flat you fall in love with is one you can actually afford.</p>
+      <span class="trend">Today: Bengaluru deposits run 5–10 months of rent in hot areas — and the Supreme Court just backed eviction for unlawful sub-letting. Know the rules before you sign.</span>
+    </div>
+  </div>
+
+  <div class="afford" id="afford">
+    <h2>Can I afford this flat?</h2>
+    <p class="sub">The 30% rule: rent should stay under a third of your take-home pay. Type your monthly in-hand salary and see your real ceiling — and the cash you need on day one.</p>
+    <div class="aff-grid">
+      <div>
+        <div class="field">
+          <label for="income">Monthly in-hand salary (₹)</label>
+          <input type="number" id="income" min="5000" max="500000" step="500" value="45000" inputmode="numeric">
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="rentGuess">Rent you are eyeing (₹ / month)</label>
+          <input type="range" id="rentGuess" min="5000" max="60000" step="500" value="18000">
