@@ -753,3 +753,67 @@ function bind() {
     if (card) openDrawer(card.getAttribute('data-id'));
   });
   $('listingGrid').addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-id]')) { e.preventDefault(); openDrawer(e.target.getAttribute('data-id')); }
+  });
+  $('drawerWrap').addEventListener('click', function (e) {
+    if (e.target.closest('[data-close]')) { closeDrawer(); return; }
+    var star = e.target.closest('[data-star]');
+    if (star) { toggleStar(star.getAttribute('data-star')); openDrawer(star.getAttribute('data-star')); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeDrawer(); hideCoach(); } });
+  ['cRent', 'cMaint', 'cDep', 'cBhk', 'cShift'].forEach(function (id) {
+    $(id).addEventListener('input', function () { renderEstimator(); save(); });
+  });
+  $('cBroker').addEventListener('change', function () { renderEstimator(); save(); });
+  $('visitList').addEventListener('change', function (e) {
+    var i = e.target.getAttribute('data-visit');
+    if (i !== null) { state.visit[+i] = e.target.checked; save(); renderVisit(); }
+  });
+  $('visitReset').addEventListener('click', function () {
+    state.visit = VISIT_CHECKS.map(function () { return false; }); save(); renderVisit(); toast('Visit checklist reset.');
+  });
+  $('addListingBtn').addEventListener('click', function () {
+    var area = window.prompt('Area (e.g. BTM Layout):', 'BTM Layout');
+    if (!area) return;
+    var rent = +window.prompt('Monthly rent in ₹:', '18000');
+    if (!rent || rent <= 0) { toast('Add cancelled — rent must be a number above zero.'); return; }
+    var bhk = +window.prompt('BHK (1, 2 or 3):', '2') || 2;
+    var dep = +window.prompt('Deposit in months of rent:', '5') || 5;
+    var id = 'U' + Date.now();
+    state.listings.push({ id: id, title: 'My find — ' + bhk + ' BHK', area: area, bhk: bhk, rent: rent, dep: dep, maint: 1500, furn: 'Semi-furnished', sqft: 900, metro: 'Check the walk yourself', broker: true, sample: false });
+    save(); renderListings();
+    toast('Flat added. Tap it to see its true cost.');
+  });
+  $('clearShortBtn').addEventListener('click', function () { state.shortlist = []; save(); renderListings(); toast('Shortlist cleared.'); });
+  $('removeSamples').addEventListener('click', function () {
+    if (!state.samples) { toast('Sample listings are already removed.'); return; }
+    state.listings = state.listings.filter(function (l) { return !l.sample; });
+    state.shortlist = state.shortlist.filter(function (id) { return state.listings.some(function (l) { return l.id === id; }); });
+    state.samples = false; save(); renderListings();
+    toast('Sample listings removed. Your own flats stay.');
+  });
+  $('copySummary').addEventListener('click', function () { copyText(buildSummary(), 'Hunt summary copied.'); });
+  function eraseAll() {
+    if (!window.confirm('Erase everything RentKit saved on this device?')) return;
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    state = defaultState(); state.seen = true; save();
+    syncControls(); renderAll(); toast('Erased. Fresh start.');
+  }
+  $('eraseAll').addEventListener('click', eraseAll);
+  $('eraseTop').addEventListener('click', eraseAll);
+  $('showCoach').addEventListener('click', function () { showCoach(0); });
+  $('coachNext').addEventListener('click', function () {
+    if (coachStep >= COACH.length - 1) hideCoach(); else showCoach(coachStep + 1);
+  });
+  $('coachSkip').addEventListener('click', hideCoach);
+  document.querySelectorAll('[data-nav]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.querySelectorAll('[data-nav]').forEach(function (x) { x.classList.remove('on'); });
+      a.classList.add('on');
+    });
+  });
+}
+function toggleStar(id) {
+  var i = state.shortlist.indexOf(id);
+  if (i === -1) { state.shortlist.push(id); toast('Starred — find it in the compare table below.'); }
+  else { state.shortlist.splice(i, 1); toast('Removed from shortlist.'); }
