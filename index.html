@@ -689,3 +689,67 @@ function buildSummary() {
   }).filter(Boolean);
   if (shorts.length) {
     lines.push('Shortlist:');
+    shorts.forEach(function (l) { lines.push('- ' + l.title + ', ' + l.area + ' — ' + inr(l.rent) + '/mo, true cost ' + inr(trueMonthly(l)) + ', upfront ' + inr(upfront(l)) + ', score ' + scoreListing(l, state.income) + '/100'); });
+  } else { lines.push('Shortlist: none yet'); }
+  lines.push('Visit checklist: ' + state.visit.filter(Boolean).length + ' of ' + VISIT_CHECKS.length + ' done');
+  lines.push('True cost of a ' + inr(state.cRent) + ' flat: ' + inr(Math.round(state.cRent + state.cMaint + 500 + powerEst(state.cBhk) + (state.cBroker ? state.cRent / 11 : 0))) + '/mo');
+  return lines.join('\n');
+}
+
+/* ---------- coach ---------- */
+var coachStep = 0;
+var COACH = [
+  ['Step 1 of 3 · Set your ceiling', 'Type your in-hand salary at the top. RentKit shows the rent you can safely afford — and the cash you need on day one.'],
+  ['Step 2 of 3 · Score the flats', 'Tap any flat to see its true monthly cost — rent plus maintenance, water, power and the brokerage share. Star the good ones to compare side by side.'],
+  ['Step 3 of 3 · Visit with the checklist', 'Twelve checks to run on every visit, from 7 AM water pressure to the deposit-refund clause. Tick them off as you go.']
+];
+function showCoach(step) {
+  coachStep = step || 0;
+  $('coachTitle').textContent = COACH[coachStep][0];
+  $('coachText').textContent = COACH[coachStep][1];
+  $('coachNext').textContent = coachStep === COACH.length - 1 ? 'Done — start hunting' : 'Next';
+  $('coach').classList.add('show');
+}
+function hideCoach() { $('coach').classList.remove('show'); }
+
+/* ---------- intro ---------- */
+function runIntro() {
+  var intro = $('intro');
+  var quick = !!state.seen;
+  var dur = quick ? 900 : 3800;
+  var start = Date.now();
+  var bar = $('introBar');
+  var iv = setInterval(function () {
+    var p = Math.min(100, (Date.now() - start) / dur * 100);
+    bar.style.width = p + '%';
+    if (p >= 100) { clearInterval(iv); intro.classList.add('hide'); state.seen = true; save(); }
+  }, 60);
+  function skip() { clearInterval(iv); intro.classList.add('hide'); state.seen = true; save(); }
+  intro.addEventListener('click', skip);
+  intro.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') skip(); });
+}
+
+/* ---------- events ---------- */
+function bind() {
+  $('income').addEventListener('input', function () { state.income = Math.max(5000, +$('income').value || 0); save(); renderAfford(); renderListings(); });
+  $('rentGuess').addEventListener('input', function () { state.rentGuess = +$('rentGuess').value; save(); renderAfford(); });
+  $('depMonths').addEventListener('input', function () { state.depMonths = +$('depMonths').value; save(); renderAfford(); });
+  document.querySelectorAll('[data-bhk]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.bhkFilter = b.getAttribute('data-bhk'); save();
+      document.querySelectorAll('[data-bhk]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      renderListings();
+    });
+  });
+  $('areaSel').addEventListener('change', function () { state.areaFilter = $('areaSel').value; save(); renderListings(); });
+  $('furnSel').addEventListener('change', function () { state.furnFilter = $('furnSel').value; save(); renderListings(); });
+  $('maxRentIn').addEventListener('input', function () {
+    state.maxRent = +$('maxRentIn').value; $('maxRentLab').textContent = inr(state.maxRent); save(); renderListings();
+  });
+  $('listingGrid').addEventListener('click', function (e) {
+    var star = e.target.closest('[data-star]');
+    if (star) { toggleStar(star.getAttribute('data-star')); e.stopPropagation(); return; }
+    var card = e.target.closest('[data-id]');
+    if (card) openDrawer(card.getAttribute('data-id'));
+  });
+  $('listingGrid').addEventListener('keydown', function (e) {
