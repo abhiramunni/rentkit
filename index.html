@@ -618,3 +618,74 @@ function closeDrawer() { $('drawerWrap').classList.remove('open'); document.body
 
 /* ---------- cost estimator ---------- */
 function renderEstimator() {
+  var rent = +$('cRent').value || 0, maint = +$('cMaint').value || 0, dep = +$('cDep').value || 0;
+  var bhk = +$('cBhk').value || 2, shift = +$('cShift').value || 0, broker = $('cBroker').checked;
+  state.cRent = rent; state.cMaint = maint; state.cDep = dep; state.cBhk = bhk; state.cShift = shift; state.cBroker = broker;
+  var utils = maint + 500 + powerEst(bhk);
+  var brok = broker ? rent / 11 : 0;
+  var tm = Math.round(rent + utils + brok);
+  var up = dep * rent + rent + (broker ? rent : 0) + shift + 10000;
+  $('trueMonthly').textContent = inr(tm);
+  $('oRent').textContent = inr(rent);
+  $('oUtils').textContent = inr(utils);
+  $('oBrok').textContent = broker ? inr(brok) : '₹0';
+  $('oUpfront').textContent = inr(up);
+  $('oDepAmt').textContent = inr(dep * rent);
+  $('oBuffer').textContent = inr(tm * 6);
+}
+
+/* ---------- areas / visit / guides ---------- */
+function renderAreas() {
+  $('areaGrid').innerHTML = AREAS.map(function (a) {
+    return '<article class="card acard"><h3>' + esc(a.name) + '</h3><div class="metro">' + esc(a.metro) + '</div>' +
+      '<div class="rents"><div><b class="inr">' + a.bhk1 + '</b><span>1 BHK / mo</span></div><div><b class="inr">' + a.bhk2 + '</b><span>2 BHK / mo</span></div></div>' +
+      '<p>' + esc(a.note) + '</p><div class="dep">Typical deposit: ' + esc(a.dep) + ' of rent</div></article>';
+  }).join('');
+}
+function renderVisit() {
+  var done = state.visit.filter(Boolean).length;
+  $('visitList').innerHTML = VISIT_CHECKS.map(function (c, i) {
+    return '<label class="check"><input type="checkbox" data-visit="' + i + '"' + (state.visit[i] ? ' checked' : '') + '><span><b>' + esc(c.t) + '</b><span>' + esc(c.d) + '</span></span></label>';
+  }).join('');
+  var pct = Math.round(done / VISIT_CHECKS.length * 100);
+  $('visitPct').textContent = pct + '%';
+  $('visitLabel').textContent = done + ' of ' + VISIT_CHECKS.length + ' checks done';
+  $('visitRing').style.strokeDashoffset = String(326.7 * (1 - done / VISIT_CHECKS.length));
+}
+function renderGuides() {
+  $('guideGrid').innerHTML = GUIDES.map(function (g) {
+    return '<article class="card gcard"><div class="gno">' + g.n + '</div><h3>' + esc(g.h) + '</h3><p>' + esc(g.p) + '</p><ul>' +
+      g.b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></article>';
+  }).join('');
+}
+
+/* ---------- toast / summary ---------- */
+var toastTimer = null;
+function toast(msg) {
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+function copyText(txt, msg) {
+  function done() { toast(msg); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
+  } else { fallbackCopy(txt); done(); }
+}
+function fallbackCopy(txt) {
+  try {
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    if (document.execCommand) document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e) {}
+}
+function buildSummary() {
+  var lines = ['RentKit — my Bengaluru flat hunt (2 Dec 2026)',
+    'In-hand pay: ' + inr(state.income) + ' · safe max rent: ' + inr(maxRent(state.income)),
+    'Rent I am eyeing: ' + inr(state.rentGuess) + ' (' + Math.round(state.rentGuess / state.income * 100) + '% of pay) · deposit ' + state.depMonths + ' mo'];
+  var shorts = state.shortlist.map(function (id) {
+    for (var i = 0; i < state.listings.length; i++) if (state.listings[i].id === id) return state.listings[i];
+    return null;
+  }).filter(Boolean);
+  if (shorts.length) {
+    lines.push('Shortlist:');
