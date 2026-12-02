@@ -304,3 +304,45 @@ footer b{color:var(--ink2)}
       <div class="card" style="padding:20px">
         <div class="field"><label for="cRent">Monthly rent (₹)</label><input type="number" id="cRent" value="18000" min="1000" step="500"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div class="field"><label for="cMaint">Maintenance / mo (₹)</label><input type="number" id="cMaint" value="1500" min="0" step="100"></div>
+          <div class="field"><label for="cDep">Deposit (months)</label><input type="number" id="cDep" value="5" min="0" max="12" step="1"></div>
+          <div class="field"><label for="cBhk">Size</label><select id="cBhk"><option value="1">1 BHK</option><option value="2" selected>2 BHK</option><option value="3">3 BHK</option></select></div>
+          <div class="field"><label for="cShift">Shifting (₹)</label><input type="number" id="cShift" value="5000" min="0" step="500"></div>
+        </div>
+        <label class="check" style="border-bottom:none"><input type="checkbox" id="cBroker" checked><span><b>Through a broker (1 month rent as brokerage)</b><span>Untick for owner-direct flats — brokerage drops to zero.</span></span></label>
+      </div>
+      <div class="est-out" aria-live="polite">
+        <div class="l">True monthly cost</div>
+        <div class="big inr" id="trueMonthly">₹22,936</div>
+        <div class="row"><span>Rent</span><span class="inr" id="oRent">₹18,000</span></div>
+        <div class="row"><span>Maintenance + water + power</span><span class="inr" id="oUtils">₹3,300</span></div>
+        <div class="row"><span>Brokerage spread over 11 months</span><span class="inr" id="oBrok">₹1,636</span></div>
+        <div class="row" style="border-top:1px solid rgba(247,241,229,.4);margin-top:6px;padding-top:12px"><span><b>Cash needed before moving in</b></span><span class="inr" id="oUpfront" style="font-weight:800">₹1,33,000</span></div>
+        <div class="row"><span class="small" style="opacity:.85">of which deposit (refundable, in theory)</span><span class="inr" id="oDepAmt">₹90,000</span></div>
+        <p class="small" style="opacity:.85;margin-top:10px">Rule of thumb: keep 6 months of the true monthly cost as a buffer before you sign. At this rent that is <b class="inr" id="oBuffer">₹1,37,616</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="sec-head"><span class="no">03 · AREAS</span><h2>Where the rent goes in Bengaluru</h2></div>
+    <p class="sec-sub">Indicative December 2026 ranges from live listings and rental guides. Treat them as a starting point for negotiation — the same flat can swing ₹3,000–₹5,000 either way.</p>
+    <div class="area-grid" id="areaGrid"></div>
+    <p class="tiny muted" style="margin-top:12px">Market note: Knight Frank's Jul–Sep 2026 report has Bengaluru's unsold homes up 21% year-on-year (5.5 quarters to clear) while average prices rose 11% — more choice for buyers, but rents in hot corridors stay firm.</p>
+  </section>
+
+  <section id="visit">
+    <div class="sec-head"><span class="no">04 · VISIT CHECKLIST</span><h2>Check before you fall in love</h2></div>
+    <p class="sec-sub">Twelve things to check on every visit. The golden hour hides damp walls and the broker will not mention the 6 AM water tanker. Tick them off — your progress is saved on this device.</p>
+    <div class="card visit" style="padding:20px">
+      <div class="ringwrap">
+        <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#e6d9c2" stroke-width="10"/><circle id="visitRing" cx="60" cy="60" r="52" fill="none" stroke="#b07d3c" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg>
+        <div class="pct" id="visitPct">0%</div>
+        <p id="visitLabel">0 of 12 checks done</p>
+        <button class="btn btn-g" id="visitReset" style="margin-top:14px">Reset checklist</button>
+      </div>
+      <div id="visitList"></div>
+    </div>
+  </section>
+
+  <section id="guides">
