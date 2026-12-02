@@ -346,3 +346,56 @@ footer b{color:var(--ink2)}
   </section>
 
   <section id="guides">
+    <div class="sec-head"><span class="no">05 · RED FLAGS</span><h2>Six ways tenants get burned</h2></div>
+    <p class="sec-sub">Plain-language guides, not legal advice. When real money is at stake, read the agreement yourself — or pay a lawyer ₹1,000 to read it for you. It is the cheapest insurance in this whole hunt.</p>
+    <div class="guide-grid" id="guideGrid"></div>
+  </section>
+
+  <div class="band">
+    <img src="rentkit-flatlay.webp" alt="House key, rental agreement, calculator and rupee notes on ivory paper" onerror="this.style.display='none'">
+    <div class="cap"><h2>Keys first, signature second.</h2><p style="color:#f3e9d6">The flat will still be there tomorrow. The deposit you hand over today might not be.</p></div>
+  </div>
+
+  <div class="settings">
+    <button class="btn btn-p" id="copySummary">Copy my hunt summary</button>
+    <button class="btn btn-g" id="removeSamples">Remove sample listings</button>
+    <button class="btn btn-g" id="eraseAll">Erase everything</button>
+    <button class="btn btn-g" id="showCoach">Show the 3-step tour</button>
+  </div>
+
+  <footer>
+    <p><b>RentKit</b> — a single-file tool that runs entirely in your browser. Nothing you type leaves this device.</p>
+    <p style="margin-top:8px">Rents, deposits and area ranges are indicative, drawn from live Bengaluru listings and rental guides in December 2026 — verify every figure with the owner before paying anything. This app is not legal or financial advice. The Supreme Court sub-letting note refers to the 2026 ruling under the Karnataka Rent Act, 1999 (2026 INSC 348).</p>
+    <p style="margin-top:8px">Made for the morning hunt · RentKit · 2 December 2026</p>
+  </footer>
+</main>
+
+<div id="drawerWrap" role="dialog" aria-modal="true" aria-label="Flat details">
+  <div class="scrim" data-close></div>
+  <div id="drawer"></div>
+</div>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <h3 id="coachTitle">Step 1 of 3 · Set your ceiling</h3>
+  <p id="coachText">Type your in-hand salary at the top. RentKit shows the rent you can safely afford — and the cash you need on day one.</p>
+  <div class="row">
+    <button class="btn btn-p" id="coachNext">Next</button>
+    <button class="btn btn-g" id="coachSkip">Skip tour</button>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* RentKit — Bengaluru flat hunt. All data is indicative, Dec 2026. */
+var LS_KEY = 'rentkit-v1';
+var $ = function (id) { return document.getElementById(id); };
+function inr(n) { n = Math.round(n); return '₹' + n.toLocaleString('en-IN'); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+var AREAS = [
+  { name: 'BTM Layout', bhk1: '₹12–18k', bhk2: '₹18–26k', dep: '5–6 months', metro: 'Yellow Line · Silk Board / BTM', note: 'Student-and-startup belt. Cheapest 2 BHKs near the Yellow Line, but water supply varies by lane — ask, don\'t assume.' },
+  { name: 'HSR Layout', bhk1: '₹16–24k', bhk2: '₹28–40k', dep: '6–10 months', metro: 'No metro yet · bus + ORR', note: 'Cafes, startups, premium rents. Deposits here are the city\'s steepest — negotiate the deposit before the rent.' },
+  { name: 'Koramangala', bhk1: '₹18–28k', bhk2: '₹30–45k', dep: '6–10 months', metro: 'Pink Line coming · bus', note: 'The classic first-flat area. Old independent houses can be cheaper than gated societies — and quieter.' },
+  { name: 'Indiranagar', bhk1: '₹20–30k', bhk2: '₹35–55k', dep: '6–10 months', metro: 'Purple Line · Indiranagar', note: 'Premium, walkable, loud on 100 Ft Road. Check the flat at 10 PM — the pub noise doesn\'t show at noon.' },
