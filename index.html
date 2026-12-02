@@ -424,3 +424,28 @@ var VISIT_CHECKS = [
   { t: 'Water, at 7 AM', d: 'Run every tap. Ask if it is Cauvery, borewell or tanker — and who pays for the tanker.' },
   { t: 'Sunlight in the bedroom', d: 'Visit once in the morning. A dark bedroom at 9 AM stays dark all year.' },
   { t: 'Phone signal + internet', d: 'Check your own phone in every room. Ask which broadband providers the building allows.' },
+  { t: 'Noise at night', d: 'Stand outside at 10 PM. Pubs, temples, main roads and generators all sound different after dark.' },
+  { t: 'The actual agreement', d: 'Read the 11-month agreement before paying a token. Lock-in, notice period and deposit deductions must be in writing.' },
+  { t: 'Deposit refund in writing', d: 'Ask exactly what gets deducted at exit — painting, cleaning, “wear and tear” — and get it written down.' },
+  { t: 'Power backup', d: 'Does the lift, water pump and your floor work in a power cut? Ask during a cut if you can.' },
+  { t: 'Parking, in writing', d: 'One covered slot or open parking? Two-wheelers included? Get the slot number on the agreement.' },
+  { t: 'The neighbours', d: 'Knock once. Ask about water, the owner and how deposits were returned to the last tenant.' },
+  { t: 'Seepage and damp', d: 'Look behind the bathroom door and under the kitchen sink. Fresh paint in one patch is a warning.' },
+  { t: 'Metro / bus, timed', d: 'Walk the route yourself with a timer. “5 minutes away” is often 15.' },
+  { t: 'Who lives here, really', d: 'Bachelors, family or “no bachelors”? Confirm the owner\'s rule before the token — it is the commonest deal-breaker.' }
+];
+
+var GUIDES = [
+  { n: '01', h: 'The 10-month deposit trap', p: 'In hot areas owners ask 6–10 months of rent as deposit — ₹1.8 lakh on an ₹18,000 flat. That money sits with a stranger for a year.', b: ['Offer 3 months first; many owners settle at 4–5.', 'Pay by bank transfer or UPI, never cash — you need a trail.', 'Get the deposit amount and refund terms written in the agreement, not on WhatsApp.'] },
+  { n: '02', h: 'Sub-letting can get you evicted', p: 'The Supreme Court ruled in 2026 (2026 INSC 348, Karnataka Rent Act) that unlawful sub-letting is grounds for eviction — the tenant in that Bengaluru case lost the flat.', b: ['Never hand the flat to a friend or a PG operator without the owner\'s written consent.', 'If you share with flatmates, list every name in the agreement.', 'A “company lease” in your name but occupied by others is the same risk.'] },
+  { n: '03', h: 'Fake listings and token scams', p: 'The classic: a too-good flat, an “owner abroad”, and a ₹5,000 token to “block it” before a visit. The flat does not exist.', b: ['Never pay before a physical visit and meeting the owner.', 'Ask for the owner\'s Aadhaar + latest property tax receipt or khata.', 'Reverse-image-search the photos — stolen photos are the tell.'] },
+  { n: '04', h: 'The agreement\'s small print', p: 'Most Bengaluru rentals run on an 11-month agreement. What matters is not the length — it is the exit clauses.', b: ['Notice period: 1 month is standard; 2–3 months is a trap.', 'Lock-in: avoid more than 3 months, or any lock-in at all.', 'Rent escalation: 5% a year is normal; 10% is not.'] },
+  { n: '05', h: 'Brokerage is negotiable', p: 'One month\'s rent is the “standard” broker fee — but it is a starting ask, not a law. Owner-direct flats skip it entirely.', b: ['Offer half a month, especially if you found the flat yourself.', 'Pay brokerage only after the agreement is signed.', 'NoBroker, NestAway and owner groups are the direct routes.'] },
+  { n: '06', h: 'Water, power and the hidden ₹3,000', p: 'Maintenance, water and power routinely add ₹2,500–₹4,000 a month to the headline rent — and tanker water can double in summer.', b: ['Ask for last month\'s actual maintenance + BESCOM bill.', 'Check if water is metered, tanker-based or included.', 'Budget the true monthly cost, not the advertised rent.'] }
+];
+
+function defaultState() {
+  return {
+    seen: false, income: 45000, rentGuess: 18000, depMonths: 5,
+    listings: SEED_LISTINGS.map(function (l) { return Object.assign({}, l); }),
+    shortlist: [], visit: VISIT_CHECKS.map(function () { return false; }),
