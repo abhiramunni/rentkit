@@ -449,3 +449,79 @@ function defaultState() {
     seen: false, income: 45000, rentGuess: 18000, depMonths: 5,
     listings: SEED_LISTINGS.map(function (l) { return Object.assign({}, l); }),
     shortlist: [], visit: VISIT_CHECKS.map(function () { return false; }),
+    samples: true, bhkFilter: 'all', areaFilter: 'all', furnFilter: 'all', maxRent: 40000,
+    cRent: 18000, cMaint: 1500, cDep: 5, cBhk: 2, cShift: 5000, cBroker: true
+  };
+}
+var state = defaultState();
+try {
+  var raw = localStorage.getItem(LS_KEY);
+  if (raw) { var saved = JSON.parse(raw); if (saved && typeof saved === 'object') state = Object.assign(defaultState(), saved); }
+} catch (e) { /* fresh start */ }
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ---------- calculators (pure, QA-tested) ---------- */
+function maxRent(income) { return Math.floor(income * 0.30); }
+function powerEst(bhk) { return bhk === 1 ? 800 : bhk === 2 ? 1200 : 1600; }
+function trueMonthly(l, broker) {
+  var brok = (broker === undefined ? l.broker : broker) ? l.rent / 11 : 0;
+  return Math.round(l.rent + l.maint + 500 + powerEst(l.bhk) + brok);
+}
+function upfront(l, shift, setup) {
+  var brok = l.broker ? l.rent : 0;
+  return l.dep * l.rent + l.rent + brok + (shift || 5000) + (setup || 10000);
+}
+function scoreListing(l, income) {
+  var s = 100;
+  if (l.rent > income * 0.30) s -= 15;
+  if (l.rent > income * 0.40) s -= 10;
+  s -= Math.max(0, l.dep - 3) * 5;
+  if (l.furn === 'Unfurnished') s -= 5;
+  if (l.furn === 'Furnished') s += 3;
+  if (l.broker) s -= 2;
+  return Math.max(30, Math.min(100, s));
+}
+function scoreLabel(s) { return s >= 85 ? 'Great pick' : s >= 70 ? 'Fair deal' : 'Think twice'; }
+
+/* ---------- affordability panel ---------- */
+function renderAfford() {
+  var inc = state.income, rent = state.rentGuess, dep = state.depMonths;
+  $('income').value = inc; $('rentGuess').value = rent; $('depMonths').value = dep;
+  $('rentGuessVal').textContent = inr(rent) + ' / month';
+  $('depMonthsVal').textContent = dep + (dep === 1 ? ' month' : ' months');
+  $('maxRent').textContent = inr(maxRent(inc));
+  $('rentShare').textContent = Math.round(rent / inc * 100) + '%';
+  var dayOne = dep * rent + rent + rent + 5000 + 10000;
+  $('dayOne').textContent = inr(dayOne);
+  var v = $('affordVerdict');
+  if (rent <= maxRent(inc)) {
+    v.className = 'verdict ok';
+    v.textContent = 'Comfortable. This rent is within the 30% rule, and you would still have ' + inr(inc - rent) + ' a month for everything else.';
+  } else if (rent <= inc * 0.40) {
+    v.className = 'verdict warn';
+    v.textContent = 'Stretch. This rent is above the 30% rule — doable if your other costs are low, but one surprise bill will hurt.';
+  } else {
+    v.className = 'verdict bad';
+    v.textContent = 'Too much. This rent eats more than 40% of your pay. Either raise your income, lower the rent, or pick a cheaper area.';
+  }
+}
+
+/* ---------- listings ---------- */
+function filteredListings() {
+  return state.listings.filter(function (l) {
+    if (state.bhkFilter !== 'all' && l.bhk !== +state.bhkFilter) return false;
+    if (state.areaFilter !== 'all' && l.area !== state.areaFilter) return false;
+    if (state.furnFilter !== 'all' && l.furn !== state.furnFilter) return false;
+    if (l.rent > state.maxRent) return false;
+    return true;
+  }).sort(function (a, b) { return scoreListing(b, state.income) - scoreListing(a, state.income); });
+}
+function renderListings() {
+  var list = filteredListings();
+  var grid = $('listingGrid');
+  $('noResults').style.display = list.length ? 'none' : 'block';
+  grid.innerHTML = list.map(function (l) {
+    var s = scoreListing(l, state.income);
+    var starred = state.shortlist.indexOf(l.id) !== -1;
+    var depTag = l.dep >= 6 ? '<span class="tag hot">Deposit ' + l.dep + ' mo — steep</span>' : '<span class="tag">Deposit ' + l.dep + ' mo</span>';
+    var affordTag = l.rent <= maxRent(state.income) ? '<span class="tag good">Within your budget</span>' : '<span class="tag hot">Above 30% of pay</span>';
