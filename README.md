@@ -53,3 +53,4 @@ Rents and ranges are indicative, drawn from live Bengaluru listings and rental g
 ## License
 
 MIT — see `LICENSE`.
+Verified live 2 Dec 2026: https://abhiramunni.github.io/rentkit/ renders the intro, hero and affordability calculator.
