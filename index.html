@@ -817,3 +817,33 @@ function toggleStar(id) {
   var i = state.shortlist.indexOf(id);
   if (i === -1) { state.shortlist.push(id); toast('Starred — find it in the compare table below.'); }
   else { state.shortlist.splice(i, 1); toast('Removed from shortlist.'); }
+  save(); renderListings();
+  if ($('drawerWrap').classList.contains('open')) { /* drawer refresh handled by caller */ }
+}
+function syncControls() {
+  $('income').value = state.income; $('rentGuess').value = state.rentGuess; $('depMonths').value = state.depMonths;
+  $('maxRentIn').value = state.maxRent; $('maxRentLab').textContent = inr(state.maxRent);
+  $('areaSel').value = state.areaFilter; $('furnSel').value = state.furnFilter;
+  $('cRent').value = state.cRent; $('cMaint').value = state.cMaint; $('cDep').value = state.cDep;
+  $('cBhk').value = String(state.cBhk); $('cShift').value = state.cShift; $('cBroker').checked = state.cBroker;
+  document.querySelectorAll('[data-bhk]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-bhk') === state.bhkFilter); });
+}
+function renderAll() {
+  renderAfford(); renderListings(); renderEstimator(); renderAreas(); renderVisit(); renderGuides();
+}
+
+/* ---------- init ---------- */
+(function init() {
+  var sel = $('areaSel');
+  AREAS.forEach(function (a) {
+    var o = document.createElement('option'); o.value = a.name; o.textContent = a.name; sel.appendChild(o);
+  });
+  syncControls();
+  renderAll();
+  bind();
+  runIntro();
+  if (!state.seen) { setTimeout(function () { showCoach(0); }, 4200); }
+})();
+</script>
+</body>
+</html>
