@@ -399,3 +399,28 @@ var AREAS = [
   { name: 'HSR Layout', bhk1: '₹16–24k', bhk2: '₹28–40k', dep: '6–10 months', metro: 'No metro yet · bus + ORR', note: 'Cafes, startups, premium rents. Deposits here are the city\'s steepest — negotiate the deposit before the rent.' },
   { name: 'Koramangala', bhk1: '₹18–28k', bhk2: '₹30–45k', dep: '6–10 months', metro: 'Pink Line coming · bus', note: 'The classic first-flat area. Old independent houses can be cheaper than gated societies — and quieter.' },
   { name: 'Indiranagar', bhk1: '₹20–30k', bhk2: '₹35–55k', dep: '6–10 months', metro: 'Purple Line · Indiranagar', note: 'Premium, walkable, loud on 100 Ft Road. Check the flat at 10 PM — the pub noise doesn\'t show at noon.' },
+  { name: 'Whitefield', bhk1: '₹13–19k', bhk2: '₹20–30k', dep: '2–3 months', metro: 'Purple Line · Whitefield', note: 'Best value near the IT corridor. Deposits are saner here — 2–3 months is common in live listings.' },
+  { name: 'Electronic City', bhk1: '₹9–14k', bhk2: '₹14–20k', dep: '2–3 months', metro: 'Yellow Line · Electronic City', note: 'The budget pick. Long commute to central Bengaluru, but the Yellow Line changed the maths.' },
+  { name: 'Hebbal', bhk1: '₹14–20k', bhk2: '₹22–32k', dep: '2–5 months', metro: 'Green Line nearby · bus', note: 'North Bengaluru rising fast. Good for airport-side commutes; check water — borewell + tanker is common.' },
+  { name: 'JP Nagar', bhk1: '₹13–19k', bhk2: '₹20–28k', dep: '5–6 months', metro: 'Green Line · JP Nagar', note: 'Quiet, green, family-heavy. Solid middle ground between BTM prices and HSR polish.' }
+];
+
+var SEED_LISTINGS = [
+  { id: 'L1', title: '1 BHK, gated society', area: 'Whitefield', bhk: 1, rent: 15000, dep: 3, maint: 1500, furn: 'Semi-furnished', sqft: 500, metro: '0.8 km to Whitefield metro', broker: true, sample: true },
+  { id: 'L2', title: '2 BHK, independent apartment', area: 'Hebbal', bhk: 2, rent: 22000, dep: 2, maint: 1200, furn: 'Semi-furnished', sqft: 1200, metro: 'Bus stop 200 m', broker: false, sample: true },
+  { id: 'L3', title: '1 BHK, independent house', area: 'Mahadevapura', bhk: 1, rent: 16000, dep: 3, maint: 800, furn: 'Unfurnished', sqft: 550, metro: '0.9 km to Mahadevapura', broker: true, sample: true },
+  { id: 'L4', title: '2 BHK, gated society', area: 'Ejipura', bhk: 2, rent: 19950, dep: 3, maint: 2000, furn: 'Semi-furnished', sqft: 950, metro: '1.2 km to MG Road metro', broker: true, sample: true },
+  { id: 'L5', title: '2 BHK, gated society', area: 'KR Puram', bhk: 2, rent: 26000, dep: 3, maint: 2500, furn: 'Semi-furnished', sqft: 1200, metro: '0.6 km to KR Puram metro', broker: true, sample: true },
+  { id: 'L6', title: '1 BHK, independent apartment', area: 'Kadugodi', bhk: 1, rent: 14950, dep: 2, maint: 900, furn: 'Unfurnished', sqft: 480, metro: '0.7 km to Kadugodi metro', broker: false, sample: true },
+  { id: 'L7', title: '2 BHK, builder floor', area: 'BTM Layout', bhk: 2, rent: 24000, dep: 5, maint: 1000, furn: 'Furnished', sqft: 1050, metro: '0.5 km to BTM metro', broker: true, sample: true },
+  { id: 'L8', title: '1 BHK, gated society', area: 'HSR Layout', bhk: 1, rent: 21000, dep: 6, maint: 2500, furn: 'Furnished', sqft: 650, metro: 'Bus + ORR', broker: true, sample: true },
+  { id: 'L9', title: '2 BHK, premium society', area: 'Indiranagar', bhk: 2, rent: 38000, dep: 10, maint: 4000, furn: 'Furnished', sqft: 1300, metro: '0.4 km to Indiranagar metro', broker: true, sample: true },
+  { id: 'L10', title: '1 BHK, independent house', area: 'Electronic City', bhk: 1, rent: 11500, dep: 2, maint: 500, furn: 'Unfurnished', sqft: 450, metro: '0.9 km to Electronic City metro', broker: false, sample: true },
+  { id: 'L11', title: '2 BHK, gated society', area: 'JP Nagar', bhk: 2, rent: 23500, dep: 5, maint: 1800, furn: 'Semi-furnished', sqft: 1100, metro: '0.6 km to JP Nagar metro', broker: true, sample: true },
+  { id: 'L12', title: '1 BHK, builder floor', area: 'Koramangala', bhk: 1, rent: 19000, dep: 6, maint: 1200, furn: 'Semi-furnished', sqft: 600, metro: 'Bus + Silk Board', broker: true, sample: true }
+];
+
+var VISIT_CHECKS = [
+  { t: 'Water, at 7 AM', d: 'Run every tap. Ask if it is Cauvery, borewell or tanker — and who pays for the tanker.' },
+  { t: 'Sunlight in the bedroom', d: 'Visit once in the morning. A dark bedroom at 9 AM stays dark all year.' },
+  { t: 'Phone signal + internet', d: 'Check your own phone in every room. Ask which broadband providers the building allows.' },
