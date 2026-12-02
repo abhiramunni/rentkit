@@ -255,3 +255,52 @@ footer b{color:var(--ink2)}
         <div class="field" style="margin-top:14px">
           <label for="rentGuess">Rent you are eyeing (₹ / month)</label>
           <input type="range" id="rentGuess" min="5000" max="60000" step="500" value="18000">
+          <div class="range-val inr" id="rentGuessVal">₹18,000 / month</div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="depMonths">Deposit the owner asks (months of rent)</label>
+          <input type="range" id="depMonths" min="1" max="10" step="1" value="5">
+          <div class="range-val" id="depMonthsVal">5 months</div>
+        </div>
+      </div>
+      <div>
+        <div class="aff-out">
+          <div class="statbox"><div class="l">Safe max rent</div><div class="v inr" id="maxRent">₹13,500</div><div class="n">30% of your in-hand pay</div></div>
+          <div class="statbox"><div class="l">This rent is</div><div class="v inr" id="rentShare">40%</div><div class="n">of your in-hand pay</div></div>
+          <div class="statbox"><div class="l">Cash needed day one</div><div class="v inr" id="dayOne">₹1,28,000</div><div class="n">deposit + 1st rent + brokerage + shifting</div></div>
+        </div>
+        <div class="verdict warn" id="affordVerdict"></div>
+        <p class="tiny muted" style="margin-top:10px">Day-one cash assumes 1 month brokerage, ₹5,000 shifting and ₹10,000 basic setup. Brokerage is often negotiable — and owner-direct flats skip it entirely.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="hunt">
+    <div class="sec-head"><span class="no">01 · THE HUNT</span><h2>Twelve flats, scored honestly</h2></div>
+    <p class="sec-sub">Indicative listings in the style of real Bengaluru ads, December 2026. The score weighs rent against <em>your</em> salary, the deposit size and furnishing. Tap any flat for its true monthly cost, visit checklist and a side-by-side compare.</p>
+    <div class="card filters" role="group" aria-label="Listing filters">
+      <button class="fchip on" data-bhk="all">All sizes</button>
+      <button class="fchip" data-bhk="1">1 BHK</button>
+      <button class="fchip" data-bhk="2">2 BHK</button>
+      <button class="fchip" data-bhk="3">3 BHK</button>
+      <select id="areaSel" aria-label="Filter by area"><option value="all">All areas</option></select>
+      <select id="furnSel" aria-label="Filter by furnishing"><option value="all">Any furnishing</option><option value="Furnished">Furnished</option><option value="Semi-furnished">Semi-furnished</option><option value="Unfurnished">Unfurnished</option></select>
+      <label class="maxrent">Max rent <span class="inr" id="maxRentLab">₹40,000</span><input type="range" id="maxRentIn" min="10000" max="60000" step="1000" value="40000"></label>
+    </div>
+    <div class="grid" id="listingGrid"></div>
+    <div class="card empty" id="noResults" style="display:none">No flats match those filters. Loosen the rent cap or the area — or add your own listing below.</div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-p" id="addListingBtn">+ Add a flat I found</button>
+      <button class="btn btn-g" id="clearShortBtn">Clear shortlist</button>
+      <span class="small muted" id="shortCount" style="align-self:center">Shortlist: 0 flats</span>
+    </div>
+    <div id="compareWrap"></div>
+  </section>
+
+  <section id="cost">
+    <div class="sec-head"><span class="no">02 · TRUE COST</span><h2>What it really costs to move in</h2></div>
+    <p class="sec-sub">The advertised rent is only the headline. Add maintenance, water, power and the brokerage spread over the 11-month agreement — then the deposit, shifting and setup you pay before the first night.</p>
+    <div class="est-grid">
+      <div class="card" style="padding:20px">
+        <div class="field"><label for="cRent">Monthly rent (₹)</label><input type="number" id="cRent" value="18000" min="1000" step="500"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
