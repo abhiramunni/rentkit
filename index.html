@@ -135,3 +135,62 @@ section{padding:38px 0 8px}
 .check input{width:19px;height:19px;accent-color:var(--bronze);margin-top:2px;flex:0 0 auto}
 .check b{font-size:14.5px;display:block}
 .check span{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:99px;padding:11px 18px;font-size:14.5px;font-weight:700;transition:.15s}
+.btn-p{background:var(--ink);color:var(--paper)}
+.btn-p:hover{background:#4a3823}
+.btn-g{background:var(--paper);border:1.5px solid var(--line);color:var(--ink)}
+.btn-g:hover{border-color:var(--bronze)}
+.btn-t{background:var(--terra);color:#fff}
+.btn-t:hover{background:var(--rust)}
+/* compare */
+.compare{margin-top:16px;overflow-x:auto}
+.compare table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.compare th,.compare td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare th{background:var(--paper);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.compare td:first-child{font-weight:700;color:var(--muted);white-space:nowrap}
+.best{color:var(--green);font-weight:800}
+/* areas */
+.area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.acard{padding:18px}
+.acard h3{font-size:19px}
+.acard .metro{font-size:12.5px;font-weight:700;color:var(--terra);margin-top:2px}
+.acard .rents{display:flex;gap:14px;margin-top:12px}
+.acard .rents div b{display:block;font-family:'Fraunces',serif;font-size:19px}
+.acard .rents div span{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.acard p{font-size:13.5px;color:var(--ink2);margin-top:10px}
+.acard .dep{margin-top:10px;font-size:13px;font-weight:700;color:var(--rust)}
+/* estimator */
+.est-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.est-grid{grid-template-columns:1fr}}
+.est-out{background:var(--ink);color:var(--paper);border-radius:18px;padding:22px}
+.est-out .l{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d8c3a0;font-weight:700}
+.est-out .big{font-family:'Fraunces',serif;font-size:40px;font-weight:700;margin:6px 0 2px}
+.est-out .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(247,241,229,.25);font-size:14.5px}
+.est-out .row:last-child{border-bottom:none}
+/* guides */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.gcard{padding:18px}
+.gcard .gno{font-family:'Fraunces',serif;color:var(--terra);font-weight:700;font-size:15px}
+.gcard h3{font-size:18.5px;margin:6px 0}
+.gcard p{font-size:14px;color:var(--ink2)}
+.gcard ul{margin:10px 0 0 18px;font-size:13.5px;color:var(--ink2)}
+.gcard li{margin-bottom:5px}
+/* visit checklist */
+.visit{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+@media(max-width:700px){.visit{grid-template-columns:1fr}}
+.ringwrap{text-align:center;padding:20px}
+.ringwrap .pct{font-family:'Fraunces',serif;font-size:34px;font-weight:700;margin-top:-58px;position:relative}
+.ringwrap p{font-size:13px;color:var(--muted);margin-top:34px}
+/* photoband */
+.band{margin:34px 0 0;border-radius:22px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.band img{width:100%;height:300px;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+.band .cap{position:absolute;inset:auto 0 0 0;padding:22px 26px;background:linear-gradient(0deg,rgba(29,20,13,.78),transparent);color:#fdf9f0}
+.band .cap h2{font-size:26px}
+/* settings bar */
+.settings{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer b{color:var(--ink2)}
+/* coach */
+#coach{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:150;width:min(480px,calc(100vw - 32px));background:var(--ink);color:var(--paper);border-radius:18px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none}
+#coach.show{display:block;animation:rise .4s ease both}
+#coach h3{font-size:18px;color:#f0c979}
