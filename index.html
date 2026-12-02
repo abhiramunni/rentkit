@@ -525,3 +525,52 @@ function renderListings() {
     var starred = state.shortlist.indexOf(l.id) !== -1;
     var depTag = l.dep >= 6 ? '<span class="tag hot">Deposit ' + l.dep + ' mo — steep</span>' : '<span class="tag">Deposit ' + l.dep + ' mo</span>';
     var affordTag = l.rent <= maxRent(state.income) ? '<span class="tag good">Within your budget</span>' : '<span class="tag hot">Above 30% of pay</span>';
+    return '<article class="card lcard" data-id="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(l.title) + ' in ' + esc(l.area) + '">' +
+      '<div class="top"><div><h3>' + esc(l.title) + '</h3><div class="area">' + esc(l.area) + ' · ' + l.sqft + ' sq ft · ' + esc(l.metro) + '</div></div>' +
+      '<div class="score"><b>' + s + '</b><span>score</span></div></div>' +
+      '<div class="rentrow"><span class="rent inr">' + inr(l.rent) + '</span><span class="per">/ month · true cost ' + inr(trueMonthly(l)) + '</span></div>' +
+      '<div class="tags">' + depTag + affordTag + '<span class="tag">' + esc(l.furn) + '</span>' + (l.broker ? '<span class="tag">Via broker</span>' : '<span class="tag good">Owner direct</span>') + '</div>' +
+      '<div class="foot"><span>' + esc(scoreLabel(s)) + ' · upfront ' + inr(upfront(l)) + '</span>' +
+      '<button class="starbtn' + (starred ? ' on' : '') + '" data-star="' + l.id + '" aria-label="Shortlist this flat"><svg width="20" height="20" viewBox="0 0 24 24" fill="' + (starred ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.4l1.2-6.5L2.5 9.3l6.6-.9z"/></svg></button></div>' +
+      '</article>';
+  }).join('');
+  $('shortCount').textContent = 'Shortlist: ' + state.shortlist.length + (state.shortlist.length === 1 ? ' flat' : ' flats');
+  renderCompare();
+}
+function renderCompare() {
+  var wrap = $('compareWrap');
+  var items = state.shortlist.map(function (id) {
+    for (var i = 0; i < state.listings.length; i++) if (state.listings[i].id === id) return state.listings[i];
+    return null;
+  }).filter(Boolean);
+  if (items.length < 2) {
+    wrap.innerHTML = items.length === 1 ? '<p class="small muted" style="margin-top:14px">One flat shortlisted. Star a second flat and they will appear side by side here.</p>' : '';
+    return;
+  }
+  var rows = [
+    ['Rent / month', function (l) { return inr(l.rent); }],
+    ['True monthly cost', function (l) { return inr(trueMonthly(l)); }],
+    ['Deposit', function (l) { return inr(l.dep * l.rent) + ' (' + l.dep + ' mo)'; }],
+    ['Cash needed day one', function (l) { return inr(upfront(l)); }],
+    ['Size', function (l) { return l.bhk + ' BHK · ' + l.sqft + ' sq ft'; }],
+    ['Furnishing', function (l) { return l.furn; }],
+    ['Route', function (l) { return l.broker ? 'Via broker' : 'Owner direct'; }],
+    ['Score (for your pay)', function (l) { return scoreListing(l, state.income) + ' / 100'; }]
+  ];
+  var head = '<tr><th></th>' + items.map(function (l) { return '<th>' + esc(l.title) + '<br><span style="text-transform:none;letter-spacing:0">' + esc(l.area) + '</span></th>'; }).join('') + '</tr>';
+  var body = rows.map(function (r) {
+    var vals = items.map(function (l) { return r[1](l); });
+    var bestIdx = -1;
+    if (r[0] === 'True monthly cost' || r[0] === 'Cash needed day one') {
+      var nums = items.map(function (l) { return r[0] === 'True monthly cost' ? trueMonthly(l) : upfront(l); });
+      bestIdx = nums.indexOf(Math.min.apply(null, nums));
+    }
+    if (r[0] === 'Score (for your pay)') {
+      var sc = items.map(function (l) { return scoreListing(l, state.income); });
+      bestIdx = sc.indexOf(Math.max.apply(null, sc));
+    }
+    return '<tr><td>' + r[0] + '</td>' + vals.map(function (v, i) {
+      return '<td class="' + (i === bestIdx ? 'best' : '') + '">' + esc(v) + (i === bestIdx ? ' <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M4 12.5l5 5L20 6.5"/></svg>' : '') + '</td>';
+    }).join('') + '</tr>';
+  }).join('');
+  wrap.innerHTML = '<div class="card compare" style="margin-top:16px"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
